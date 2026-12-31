@@ -1,0 +1,25 @@
+doctype html
+html(lang='en')
+    head
+        meta(charset='utf-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1')
+        meta(name='description', content='Robotic strawberry harvesting with TopoStrawberry.')
+        meta(name='theme-color', content='#17364d')
+        title Real-world strawberry harvesting demonstration video | #{dataset.paper_title}
+        link(rel='canonical', href=siteUrl + 'real-world-experiment.html')
+        link(rel='icon', type='image/png', sizes='64x64', href='assets/strawberry-favicon.png')
+        include includes/css.pug
+    body.annotation-protocol-page
+        a.skip-link(href='#experiment-content') Skip to content
+        main#experiment-content.protocol-document.container.px-4.px-lg-5
+            a.annotation-protocol-link.protocol-back-link(href='index.html#experiment') Back to dataset
+            header.protocol-document-header
+                p.protocol-eyebrow TopoStrawberry
+                h1 Real-world strawberry harvesting demonstration video
+                p The video shows the robot harvesting strawberries with TopoStrawberry.
+            figure.research-figure
+                .figure-frame.figure-frame--clean
+                    video.field-demo-video(controls, playsinline, preload='none', poster='assets/field-demo-poster.jpg', aria-label='Robotic strawberry harvesting with TopoStrawberry')
+                        source(src='assets/TopoStrawberryRealWorldDemo.mp4', type='video/mp4')
+                        | Your browser does not support embedded video.
+                        a(href='assets/TopoStrawberryRealWorldDemo.mp4') Open the demonstration video.

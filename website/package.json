@@ -1,0 +1,40 @@
+{
+    "title": "TopoStrawberry: A Topology-Aware Framework for Keypoint Localization and Harvest-State Recognition in Robotic Strawberry Harvesting",
+    "name": "topostrawberry-website",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "build": "node scripts/build.js",
+        "check:site": "node scripts/check-site.js",
+        "build:assets": "node scripts/build-assets.js",
+        "build:pug": "node scripts/build-pug.js",
+        "build:scripts": "node scripts/build-scripts.js",
+        "build:scss": "node scripts/build-scss.js",
+        "clean": "node scripts/clean.js",
+        "start": "node scripts/build.js && node scripts/start.js"
+    },
+    "description": "Project website for TopoStrawberry-RGBD and TopoStrawberry-Net.",
+    "keywords": [
+        "strawberry",
+        "dataset",
+        "computer-vision",
+        "keypoints",
+        "agriculture"
+    ],
+    "license": "MIT",
+    "dependencies": {
+        "bootstrap": "5.2.3"
+    },
+    "devDependencies": {
+        "autoprefixer": "10.4.14",
+        "browser-sync": "2.29.1",
+        "chokidar": "3.5.3",
+        "concurrently": "6.3.0",
+        "postcss": "8.4.21",
+        "prettier": "2.8.6",
+        "pug": "3.0.2",
+        "sass": "1.60.0",
+        "shelljs": "0.8.5",
+        "upath": "2.0.1"
+    }
+}

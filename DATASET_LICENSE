@@ -1,0 +1,52 @@
+TopoStrawberry-RGBD Dataset License
+==================================
+
+SPDX-License-Identifier: CC-BY-NC-4.0
+
+The RGB images, depth maps, annotations, dataset summary, and accompanying
+metadata in this distribution of TopoStrawberry-RGBD are licensed under the
+Creative Commons Attribution-NonCommercial 4.0 International License
+(CC BY-NC 4.0).
+
+https://creativecommons.org/licenses/by-nc/4.0/
+
+The full license terms, including the disclaimer of warranties and
+limitation of liability, govern this distribution and are available at
+https://creativecommons.org/licenses/by-nc/4.0/legalcode.en
+
+Summary of permissions and conditions
+-------------------------------------
+
+You may copy, share, and adapt the dataset for noncommercial purposes.
+When sharing the dataset or an adaptation, credit the creators, retain
+the supplied attribution and license notices, link to the license, and
+identify any changes. Keep any notices of earlier modifications. Do not
+imply that the creators endorse your use.
+
+Do not impose additional legal or technical restrictions that prevent
+others from exercising the rights granted by the license.
+
+Suggested attribution
+---------------------
+
+TopoStrawberry-RGBD (2026) by Yuhao Jin et al.
+https://github.com/TopoOct2026/TopoStrawberry
+Licensed under CC BY-NC 4.0.
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Related paper
+-------------
+
+If you use the dataset in research, we encourage you to cite the paper.
+
+Yuhao Jin, Xiaoyu Xia, Qizhong Gao, Lingyu Li, Lin Qiao,
+Shanliang Yao, Yong Yue, Eng Gee Lim, Prudence Wong,
+and Xiaohui Zhu.
+TopoStrawberry: A Topology-Aware Framework for Keypoint Localization and
+Harvest-State Recognition in Robotic Strawberry Harvesting.
+
+Contact
+-------
+
+For commercial use or other permissions beyond this license, contact
+xiaohui.zhu@xjtlu.edu.cn.

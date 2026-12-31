@@ -1,0 +1,82 @@
+{
+  "dataset_name": "TopoStrawberry-RGBD",
+  "paper_title": "TopoStrawberry: A Topology-Aware Framework for Keypoint Localization and Harvest-State Recognition in Robotic Strawberry Harvesting",
+  "license": "CC BY-NC 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "repository_url": "https://huggingface.co/datasets/TopoOct2026/TopoStrawberry-RGBD",
+  "google_drive_url": "https://drive.google.com/file/d/1Qw0LkdOeobm4OldJqdpFdkVMazzfJkLc/view?usp=sharing",
+  "baidu_url": "https://pan.baidu.com/s/1CHjfmFsVdUUfnazrY7G8Uw?pwd=1234",
+  "total_images": 3758,
+  "total_annotations": 14286,
+  "total_capture_groups": 160,
+  "splits": {
+    "train": {
+      "images": 2632,
+      "annotations": 10003,
+      "capture_groups": 109
+    },
+    "val": {
+      "images": 562,
+      "annotations": 2136,
+      "capture_groups": 24
+    },
+    "test": {
+      "images": 564,
+      "annotations": 2147,
+      "capture_groups": 27
+    }
+  },
+  "keypoint_order": [
+    "Cut",
+    "Top",
+    "Bottom",
+    "Left",
+    "Right"
+  ],
+  "attribute_labels": {
+    "maturity": {
+      "0": "unripe",
+      "1": "ripe"
+    },
+    "occlusion": {
+      "0": "unoccluded",
+      "1": "occluded"
+    },
+    "keypoint_visibility": {
+      "0": "Not annotated for localization",
+      "1": "Occluded but localizable",
+      "2": "Visible"
+    }
+  },
+  "distributions": {
+    "maturity": {
+      "0": 4957,
+      "1": 9329
+    },
+    "occlusion": {
+      "0": 9278,
+      "1": 5008
+    },
+    "keypoint_visibility": {
+      "0": 759,
+      "1": 10073,
+      "2": 60598
+    },
+    "image_size": {
+      "1280x720": 3758
+    },
+    "file_extension": {
+      ".json": 4,
+      ".png": 7516,
+      ".py": 1,
+      ".csv": 1,
+      ".md": 1,
+      "(no extension)": 1
+    }
+  },
+  "overall": {
+    "total_files": 7524,
+    "total_gb_decimal": 5.91,
+    "zip_gb_decimal": 5.42
+  }
+}

@@ -1,0 +1,572 @@
+doctype html
+html(lang='en')
+
+    head
+        meta(charset='utf-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1')
+        meta(name='description', content=`TopoStrawberry-RGBD is a synchronized greenhouse RGB-D strawberry dataset with ${number(dataset.total_images)} frames, ${number(dataset.total_annotations)} instances, bounding boxes, five keypoints, maturity and occlusion annotations.`)
+        meta(name='theme-color', content='#17364d')
+        meta(property='og:type', content='website')
+        meta(property='og:title', content=dataset.paper_title)
+        meta(property='og:description', content=`TopoStrawberry-RGBD: ${number(dataset.total_images)} paired RGB-D frames, ${number(dataset.total_annotations)} strawberry instances, and ${number(dataset.total_annotations * dataset.keypoint_order.length)} keypoints with maturity and occlusion labels.`)
+        if siteUrl
+            meta(property='og:url', content=siteUrl)
+            meta(property='og:image', content=siteUrl + 'assets/og-strawberry-dataset.jpg')
+            meta(property='og:image:alt', content='TopoStrawberry-RGBD training image 0238 with fruit boxes and five harvesting keypoints per fruit')
+        meta(name='twitter:card', content='summary_large_image')
+        title= dataset.paper_title
+
+        if siteUrl
+            link(rel='canonical', href=siteUrl)
+        link(rel='icon', type='image/png', sizes='64x64', href='assets/strawberry-favicon.png')
+        link(rel='apple-touch-icon', href='assets/strawberry-mascot.png')
+        include includes/css.pug
+
+    body
+        a.skip-link(href='#main-content') Skip to content
+
+        include includes/navbar.pug
+
+        main#main-content
+            header#overview.research-hero
+                .container.px-4.px-lg-5
+                    .project-label October 2026
+
+                    h1= dataset.paper_title
+
+                    .paper-authorship(aria-label='Authors and affiliations')
+                        p.paper-authors
+                            span.paper-author
+                                | Yuhao Jin
+                                sup a,b
+                            | , 
+                            span.paper-author
+                                | Xiaoyu Xia
+                                sup b
+                            | , 
+                            span.paper-author
+                                | Qizhong Gao
+                                sup a,b
+                            | , 
+                            span.paper-author
+                                | Lingyu Li
+                                sup a,b
+                            | , 
+                            span.paper-author
+                                | Lin Qiao
+                                sup a,b
+                            | , 
+                            span.paper-author
+                                | Shanliang Yao
+                                sup c
+                            | , 
+                            span.paper-author
+                                | Yong Yue
+                                sup b
+                            | , 
+                            span.paper-author
+                                | Eng Gee Lim
+                                sup b
+                            | , 
+                            span.paper-author
+                                | Prudence Wong
+                                sup a
+                            | , 
+                            span.paper-author
+                                | Xiaohui Zhu
+                                sup b
+                        .paper-affiliations
+                            p
+                                sup a
+                                |  School of Computer Science and Informatics, University of Liverpool, Liverpool, L69 3BX, UK
+                            p
+                                sup b
+                                |  Academy of Artificial Intelligence and Advanced Technology, Xi’an Jiaotong-Liverpool University, Suzhou, 215123, China
+                            p
+                                sup c
+                                |  School of Information Engineering, Yancheng Institute of Technology, Yancheng, 224051, China
+
+                    p.hero-abstract
+                        | TopoStrawberry-RGBD contains #{number(dataset.total_images)} paired frames and #{number(dataset.total_annotations)} annotated strawberry instances. Each annotated strawberry includes a bounding box, five anatomical keypoints, and maturity and occlusion labels in COCO keypoint format with instance attributes.
+
+                    .row.g-5.align-items-start.hero-content-layout
+                        .col-12.col-xl-5
+                            dl.project-metadata
+                                .metadata-row
+                                    dt Modalities
+                                    dd RGB images and raw depth maps
+                                .metadata-row
+                                    dt Annotations
+                                    dd Bounding boxes, keypoints, maturity and occlusion labels in COCO keypoint JSON format
+                                .metadata-row
+                                    dt Research tasks
+                                    dd Object detection, keypoint estimation, maturity recognition, and occlusion recognition
+                                .metadata-row
+                                    dt Capture system
+                                    dd Four Intel RealSense D435i cameras
+                                .metadata-row
+                                    dt Image resolution
+                                    dd 1280 × 720 pixels
+                                .metadata-row
+                                    dt Dataset split
+                                    dd= Object.entries(dataset.splits).map(([key, split]) => ({train: 'Train', val: 'Validation', test: 'Test'})[key] + ' ' + number(split.images)).join(' / ') + ' frames (' + Object.values(dataset.splits).map(split => share(split.images, dataset.total_images)).join(' / ') + ')'
+
+                            .hero-table-actions.mt-4
+                                a.btn.btn-research(href='#resources') Download dataset
+                                a.btn.btn-outline-research(href='#statistics') View dataset statistics
+
+                        .col-12.col-xl-7
+                            figure.research-figure.hero-figure
+                                .figure-frame.figure-frame--clean
+                                    img(
+                                        src='assets/dataset-annotation-overview.svg',
+                                        alt='Training image 0238 with boxes and five keypoints for each of seven strawberries',
+                                        width='1800',
+                                        height='1080',
+                                        fetchpriority='high'
+                                    )
+                                figcaption
+                                    span.figure-number Figure 1.
+                                    |  Bounding boxes and keypoints for the seven strawberries in training image 0238.
+
+            section#statistics.paper-section
+                .container.px-4.px-lg-5
+                    .section-heading
+                        span.section-number 01
+                        div
+                            p.section-type Dataset statistics
+                            h2 Dataset statistics and composition
+                    p.section-summary
+                        | Each of the #{dataset.total_capture_groups} capture groups belongs to one split. The training, validation, and test sets contain #{dataset.splits.train.capture_groups}, #{dataset.splits.val.capture_groups}, and #{dataset.splits.test.capture_groups} groups, respectively.
+                    .dataset-stat-grid
+                        article.dataset-stat
+                            span.stat-kicker Frames
+                            strong #{number(dataset.total_images)}
+                            p Synchronized RGB-D samples
+                        article.dataset-stat
+                            span.stat-kicker Instances
+                            strong #{number(dataset.total_annotations)}
+                            p Strawberry bounding boxes
+                        article.dataset-stat
+                            span.stat-kicker Keypoints
+                            strong #{number(dataset.total_annotations * dataset.keypoint_order.length)}
+                            p Five keypoints per instance
+                        article.dataset-stat
+                            span.stat-kicker Storage
+                            strong #{dataset.overall.total_gb_decimal.toFixed(2)} GB
+                            p #{number(dataset.overall.total_files)} files in total
+                    h3#composition.dataset-subheading Split and label distributions
+                    .composition-grid
+                        .table-responsive.collection-table-wrap
+                            table.collection-table
+                                caption Frame counts, instance counts, and mean instance density by split
+                                thead
+                                    tr
+                                        th(scope='col') Split
+                                        th(scope='col') Frames
+                                        th(scope='col') Share
+                                        th(scope='col') Instances
+                                        th(scope='col') Inst./frame
+                                        th(scope='col') Capture groups
+                                tbody
+                                    each split, key in dataset.splits
+                                        tr
+                                            th(scope='row')= ({train: 'Train', val: 'Validation', test: 'Test'})[key]
+                                            td= number(split.images)
+                                            td= share(split.images, dataset.total_images)
+                                            td= number(split.annotations)
+                                            td= (split.annotations / split.images).toFixed(2)
+                                            td= number(split.capture_groups)
+                                tfoot
+                                    tr
+                                        th(scope='row') Total
+                                        td= number(dataset.total_images)
+                                        td 100%
+                                        td= number(dataset.total_annotations)
+                                        td= (dataset.total_annotations / dataset.total_images).toFixed(2)
+                                        td= number(dataset.total_capture_groups)
+                        .label-summary
+                            h3 Label distributions
+                            p.label-footnote Counts include all three splits.
+                            .label-definition-grid
+                                -
+                                    const groups = [
+                                        { key: 'maturity', title: 'Maturity', style: 'maturity' },
+                                        { key: 'occlusion', title: 'Occlusion', style: 'occlusion' },
+                                        { key: 'keypoint_visibility', title: 'Keypoint visibility', style: 'keypoint' }
+                                    ]
+                                each group in groups
+                                    - const counts = dataset.distributions[group.key]
+                                    - const total = Object.values(counts).reduce((sum, n) => sum + n, 0)
+                                    .label-definition-item(class='label-definition-item--' + group.style)
+                                        h4= group.title
+                                        each count, id in counts
+                                            .label-row
+                                                span= id
+                                                span= dataset.attribute_labels[group.key][id]
+                                                span #{number(count)} (#{(100 * count / total).toFixed(1)}%)
+
+                    figure.research-figure.data-figure
+                        .figure-frame.figure-frame--clean
+                            img(src='assets/dataset-distributions.svg', alt='Charts showing train, validation, and test frame counts, per-split instance counts, and maturity, occlusion, and keypoint visibility distributions', width='1800', height='1250', loading='lazy')
+                        figcaption
+                            span.figure-number Figure 2.
+                            |  Distribution overview for dataset splits, maturity, occlusion, and keypoint visibility.
+            section#protocol.paper-section.paper-section--alt
+                .container.px-4.px-lg-5
+                    .section-heading
+                        span.section-number 02
+                        div
+                            p.section-type Data specification
+                            h2 Dataset organization and annotation format
+                    p.section-summary RGB images and raw depth maps are organized by split, while train, validation, and test annotations are stored as three COCO-style JSON files under annotations/.
+                    .spec-docs
+                        section.spec-doc-section(aria-labelledby='directory-structure-title')
+                            h3#directory-structure-title Dataset organization
+                            .spec-organization-layout
+                                pre.spec-doc-directory(aria-label='Dataset directory tree')
+                                    code.
+                                        TopoStrawberry-RGBD/
+                                        ├── images/
+                                        │   ├── train/
+                                        │   ├── val/
+                                        │   └── test/
+                                        ├── depth/
+                                        │   ├── train/
+                                        │   ├── val/
+                                        │   └── test/
+                                        ├── annotations/
+                                        │   ├── strawberry_keypoints_train.json
+                                        │   ├── strawberry_keypoints_val.json
+                                        │   └── strawberry_keypoints_test.json
+                                        ├── camera_metadata.json
+                                        ├── split_manifest.csv
+                                        ├── evaluate.py
+                                        ├── LICENSE
+                                        └── README.md
+                                .spec-organization-notes
+                                    p.spec-doc-note Each RGB image and its raw depth map have the same filename within a split.
+                                    p.spec-doc-note Depth maps are single-channel 16-bit PNGs. Each unit represents approximately 1 mm. A value of 0 indicates invalid depth.
+                                    p.spec-doc-note
+                                        code camera_metadata.json
+                                        |  provides camera calibration parameters and the depth scale.
+                                    p.spec-doc-note
+                                        code split_manifest.csv
+                                        |  lists the split, capture group and camera ID for each image pair.
+                                    p.spec-doc-note
+                                        code evaluate.py
+                                        |  runs the evaluation.
+                        section.spec-doc-section(aria-labelledby='annotation-schema-title')
+                            h3#annotation-schema-title Annotation format
+                            .spec-doc-file
+                                code strawberry_keypoints_{split}.json
+                                span train · val · test
+                            p.spec-doc-note This excerpt shows annotation 916 for one of the seven strawberries in training image 0238.png.
+                            pre.spec-doc-json(tabindex='0', aria-label='COCO annotation 916 for training image 0238')
+                                code= annotationExampleJSON
+                            p.spec-doc-note
+                                code image_id
+                                |  links an annotation to 
+                                code images.id
+                                | ; 
+                                code category_id
+                                |  links it to 
+                                code categories.id
+                                | .
+                        section.spec-doc-section(aria-labelledby='instance-fields-title')
+                            h3#instance-fields-title Field reference
+                            .spec-doc-table-wrap.field-reference-wrap(tabindex='0', role='region', aria-label='Field reference')
+                                table.spec-doc-table.field-reference-table
+                                    thead
+                                        tr
+                                            th(scope='col') Field
+                                            th(scope='col') Format
+                                    tbody
+                                        tr
+                                            th(scope='row')
+                                                code bbox
+                                            td
+                                                code [top-left x, top-left y, width, height]
+                                        tr
+                                            th(scope='row')
+                                                code keypoints
+                                            td
+                                                code 5 × [x, y, v]
+                                        tr
+                                            th(scope='row')
+                                                code maturity
+                                            td binary attribute
+                                        tr
+                                            th(scope='row')
+                                                code occlusion
+                                            td binary attribute
+                            p.spec-doc-field-summary
+                                strong COCO-compatible fields: 
+                                code id, image_id, category_id, bbox, area, iscrowd, keypoints, num_keypoints
+                            p.spec-doc-field-summary
+                                strong Dataset-specific fields: 
+                                code maturity, occlusion
+                            .field-reference-actions
+                                a.annotation-protocol-link(href='annotation-protocol.html')
+                                    span View annotation protocol
+                                    span(aria-hidden='true') →
+            section#benchmark.paper-section.paper-section--alt
+                .container.px-4.px-lg-5
+                    .section-heading
+                        span.section-number 03
+                        div
+                            p.section-type Baseline evaluation
+                            h2 Keypoint benchmark results
+                    p.section-summary
+                        | Keypoint detection results on the TopoStrawberry-RGBD test set.
+                    .table-responsive.benchmark-table-wrap
+                        table.benchmark-table
+                            caption.visually-hidden Strawberry keypoint benchmark results ordered by publication year and model family
+                            thead
+                                tr
+                                    th(scope='col') Method
+                                    th.numeric(scope='col') Year
+                                    th.numeric(scope='col') AP ↑
+                                    th.numeric(scope='col') AP50 ↑
+                                    th.numeric(scope='col') AP75 ↑
+                                    th.numeric(scope='col') GFLOPs ↓
+                                    th.numeric(scope='col') FPS ↑
+                            tbody
+                                tr.benchmark-group-start
+                                    th(scope='row') CenterNet-DLA34
+                                    td.numeric 2019
+                                    td.numeric 59.16
+                                    td.numeric 92.86
+                                    td.numeric 64.51
+                                    td.numeric 40.54
+                                    td.numeric 87.56
+                                tr
+                                    th(scope='row') CenterNet-Hourglass104
+                                    td.numeric 2019
+                                    td.numeric 60.17
+                                    td.numeric 93.92
+                                    td.numeric 65.43
+                                    td.numeric 350.49
+                                    td.numeric 43.75
+                                tr.benchmark-group-start
+                                    th(scope='row') PETR-R50
+                                    td.numeric 2022
+                                    td.numeric 64.47
+                                    td.numeric 92.74
+                                    td.numeric 71.86
+                                    td.numeric 218.02
+                                    td.numeric 12.49
+                                tr
+                                    th(scope='row') PETR-R101
+                                    td.numeric 2022
+                                    td.numeric 58.54
+                                    td.numeric 84.45
+                                    td.numeric 64.97
+                                    td.numeric 293.07
+                                    td.numeric 11.66
+                                tr.benchmark-group-start
+                                    th(scope='row') YOLOX-Pose-S
+                                    td.numeric 2022
+                                    td.numeric 66.56
+                                    td.numeric 95.44
+                                    td.numeric 74.47
+                                    td.numeric 18.47
+                                    td.numeric.benchmark-best 92.63
+                                tr
+                                    th(scope='row') YOLOX-Pose-M
+                                    td.numeric 2022
+                                    td.numeric 67.11
+                                    td.numeric 95.58
+                                    td.numeric 75.89
+                                    td.numeric 48.26
+                                    td.numeric 84.87
+                                tr
+                                    th(scope='row') YOLOX-Pose-L
+                                    td.numeric 2022
+                                    td.numeric 68.09
+                                    td.numeric 96.16
+                                    td.numeric 75.73
+                                    td.numeric 98.03
+                                    td.numeric 70.07
+                                tr.benchmark-group-start
+                                    th(scope='row') ED-Pose-R50
+                                    td.numeric 2023
+                                    td.numeric 68.08
+                                    td.numeric 96.23
+                                    td.numeric.benchmark-best 78.04
+                                    td.numeric 273.72
+                                    td.numeric 17.31
+                                tr
+                                    th(scope='row') ED-Pose-R101
+                                    td.numeric 2023
+                                    td.numeric 67.52
+                                    td.numeric 96.15
+                                    td.numeric 77.37
+                                    td.numeric 348.77
+                                    td.numeric 15.84
+                                tr.benchmark-group-start
+                                    th(scope='row') RTMO-S
+                                    td.numeric 2024
+                                    td.numeric 65.95
+                                    td.numeric 95.38
+                                    td.numeric 74.34
+                                    td.numeric.benchmark-best 12.31
+                                    td.numeric 83.68
+                                tr
+                                    th(scope='row') RTMO-M
+                                    td.numeric 2024
+                                    td.numeric 65.68
+                                    td.numeric 95.52
+                                    td.numeric 74.19
+                                    td.numeric 31.96
+                                    td.numeric 74.63
+                                tr
+                                    th(scope='row') RTMO-L
+                                    td.numeric 2024
+                                    td.numeric 67.17
+                                    td.numeric 96.24
+                                    td.numeric 75.95
+                                    td.numeric 67.99
+                                    td.numeric 64.61
+                                tr.benchmark-group-start
+                                    th(scope='row') DETRPose-S
+                                    td.numeric 2025
+                                    td.numeric 65.51
+                                    td.numeric 95.66
+                                    td.numeric 73.37
+                                    td.numeric 13.26
+                                    td.numeric 63.05
+                                tr
+                                    th(scope='row') DETRPose-M
+                                    td.numeric 2025
+                                    td.numeric 62.38
+                                    td.numeric 92.91
+                                    td.numeric 71.92
+                                    td.numeric 29.86
+                                    td.numeric 46.19
+                                tr
+                                    th(scope='row') DETRPose-L
+                                    td.numeric 2025
+                                    td.numeric 67.20
+                                    td.numeric 96.33
+                                    td.numeric 75.27
+                                    td.numeric 47.75
+                                    td.numeric 39.59
+                                tr.benchmark-group-start.benchmark-row--ours
+                                    th(scope='row') TopoStrawberry-Net (localization only)
+                                    td.numeric 2026
+                                    td.numeric.benchmark-best 69.63
+                                    td.numeric.benchmark-best 97.13
+                                    td.numeric 77.31
+                                    td.numeric 99.21
+                                    td.numeric 61.73
+                    .benchmark-notes
+                        p
+                            strong Metric definition.
+                            |  AP is COCO keypoint AP averaged over OKS 0.50:0.95; AP, AP50, and AP75 are reported as percentages. GFLOPs counts one fused multiply-add (FMA) as one operation; FPS denotes frames per second.
+
+            section#visualizations.paper-section
+                .container.px-4.px-lg-5
+                    .section-heading
+                        span.section-number 04
+                        div
+                            p.section-type Visual exploration
+                            h2 Dataset visualization
+                    p.section-summary
+                        | The two views show the annotations and the 3D point cloud for training image 0238.
+                    .visual-stack
+                        figure.research-figure.visual-figure
+                            .figure-frame.figure-frame--clean
+                                img(src='assets/dataset-annotation-overview.svg', alt='Bounding boxes, five keypoints, maturity and occlusion labels for seven strawberries in training image 0238', width='1800', height='1080', loading='lazy')
+                            figcaption
+                                span.figure-number Figure 3a.
+                                |  Each box identifies one fruit. The two labels indicate maturity and whole-fruit occlusion.
+                        figure.research-figure.visual-figure
+                            .figure-frame.figure-frame--clean.figure-frame--dark.pointcloud-viewer
+                                .pointcloud-toolbar
+                                    div
+                                        span.pointcloud-eyebrow Interactive foreground reconstruction
+                                        strong
+                                            | train / 0238 ·
+                                            span#pointcloudPointCount Loading…
+                                    button#pointcloudReset.pointcloud-reset(type='button') Reset view
+                                .pointcloud-stage
+                                    canvas#pointcloudViewer(
+                                        tabindex='0',
+                                        role='img',
+                                        aria-label='Interactive RGB-colored strawberry point cloud. Drag to rotate, shift-drag to pan, and use the wheel to zoom.',
+                                        data-source='assets/dataset-pointcloud-data.json'
+                                    )
+                                    #pointcloudLoading.pointcloud-loading(role='status') Loading point cloud…
+                                    img#pointcloudFallback.pointcloud-fallback(src='assets/dataset-pointcloud.webp', alt='Point cloud for training image 0238', width='1800', height='1120', loading='lazy', hidden)
+                                .pointcloud-help
+                                    span Drag to rotate
+                                    span Shift/right-drag to pan
+                                    span Wheel or pinch to zoom
+                                    span Arrow keys · +/− · R
+                                noscript
+                                    img(src='assets/dataset-pointcloud.webp', alt='Static RGB-colored 3D point cloud for training sample 0238', width='1800', height='1120', loading='lazy')
+                            figcaption
+                                span.figure-number Figure 3b.
+                                |  The point cloud shows the foreground after depth filtering.
+
+            section#experiment.paper-section.paper-section--alt
+                .container.px-4.px-lg-5
+                    .section-heading
+                        span.section-number 05
+                        div
+                            p.section-type Robot experiments
+                            h2 Strawberry harvesting demonstrations
+                    mixin harvestingVideo(id, title, video, poster)
+                        section(aria-labelledby=id)
+                            h3.mb-3(id=id)= title
+                            figure.research-figure
+                                .figure-frame.figure-frame--clean
+                                    video.field-demo-video(controls, playsinline, preload='none', poster='assets/' + poster, aria-labelledby=id, aria-describedby=id + '-caption')
+                                        source(src='assets/' + video, type='video/mp4')
+                                        a(href='assets/' + video) Open the #{title.toLowerCase()} video.
+                                figcaption(id=id + '-caption')
+                                    block
+                    .d-flex.flex-column.gap-5
+                        +harvestingVideo('laboratory', 'Laboratory simulation', 'TopoStrawberryLabDemo.mp4', 'lab-demo-poster.jpg')
+                            | This demonstration was filmed in a simulated laboratory environment.
+                        +harvestingVideo('practical-application', 'Practical application', 'TopoStrawberryRealWorldDemo.mp4', 'field-demo-poster.jpg')
+                            | This demonstration was filmed in a real strawberry greenhouse.
+
+            section#resources.paper-section
+                .container.px-4.px-lg-5
+                    .section-heading
+                        span.section-number 06
+                        div
+                            p.section-type Resources
+                            h2 Dataset download
+                    .resources-layout
+                        .download-record
+                            .resource-status
+                                span.status-indicator(aria-hidden='true')
+                                | ZIP · #{dataset.overall.zip_gb_decimal.toFixed(2)} GB
+                            h3= dataset.dataset_name
+                            p Download #{number(dataset.total_images)} RGB images and their raw depth maps, annotations for #{number(dataset.total_annotations)} strawberry instances, camera calibration data, the split manifest and the evaluation script.
+                            .download-sources(role='group', aria-label='Dataset download options')
+                                a.btn.btn-research(href=dataset.repository_url, target='_blank', rel='noopener noreferrer', aria-label='View dataset on Hugging Face')
+                                    | Hugging Face
+                                    span(aria-hidden='true') ↗
+                                a.btn.btn-outline-research(href=dataset.google_drive_url, target='_blank', rel='noopener noreferrer')
+                                    | Google Drive
+                                    span(aria-hidden='true') ↗
+                                a.btn.btn-outline-research(href=dataset.baidu_url, target='_blank', rel='noopener noreferrer')
+                                    | Baidu Netdisk
+                                    span(aria-hidden='true') ↗
+                        .resource-index
+                            dl
+                                .resource-row
+                                    dt Dataset license
+                                    dd
+                                        a(href=dataset.license_url)= dataset.license
+                                .resource-row
+                                    dt Attribution
+                                    dd
+                                        a(href='assets/DATASET_LICENSE.txt') License and citation details
+
+        include includes/footer.pug
+        include includes/scripts.pug
