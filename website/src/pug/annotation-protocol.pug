@@ -41,7 +41,7 @@ html(lang='en')
                         td Use an axis-aligned bounding box. Fit the left, right, and bottom edges closely to the fruit body, and extend the upper edge to include Cut with a small margin. Keypoints with valid coordinates should lie inside the box rather than on its boundary.
                     tr
                         th(scope='row') Cut
-                        td Place Cut on the pedicel belonging to the target fruit, at the midpoint of the line segment connecting Top to the pedicel branching point. If the branching point is not visible, the cutting location may be estimated.
+                        td Place Cut on the pedicel of the target fruit at the midpoint of the line segment connecting Top to the pedicel branching point. When the branching point is occluded, estimate its position using the visible portions of the pedicel, its orientation, and the surrounding branching structure. Ensure that the inferred cutting point belongs to the target fruit, particularly when multiple pedicels overlap. If the available visual cues are insufficient to reliably determine the cutting point, assign #[code v=0] and store it as (0, 0, 0).
                     tr
                         th(scope='row') Top
                         td Place Top at the fruit–pedicel junction, where the pedicel meets the calyx or fruit shoulder.
@@ -119,3 +119,8 @@ html(lang='en')
                             | , and#{' '}
                             code strawberry_keypoints_test.json
                             | . RGB and depth PNGs are stored under matching split directories, with identical filenames for each pair.
+            section.mt-4.small
+                h2.h5.text-primary.fw-bold.mb-3 Annotation Quality Control
+                p A team of nine annotators conducted three rounds of manual review, with each round covering all annotations in the dataset. The review covered bounding boxes, keypoint locations, keypoint visibility, fruit maturity, and whole-fruit occlusion to ensure consistency with the annotation protocol.
+                p Particular attention was given to inferred cutting points and occluded keypoints. For inferred cutting points, annotators examined the visible pedicel structure, its orientation, and its association with the target fruit. For occluded keypoints, annotators assessed whether the estimated locations were supported by the fruit contour, symmetry, and surrounding visual cues. Keypoints that could not be reliably localized were assigned v=0.
+                p To quantify inter-annotator variability, nine annotators independently annotated the same subset of images sampled from the training set. The variation in their annotations, normalized by fruit instance scale, was used to estimate the keypoint-specific scale parameters for Object Keypoint Similarity (OKS) evaluation.
